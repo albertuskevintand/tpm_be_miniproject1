@@ -16,3 +16,13 @@ export const addGame = (data) => {
     nextId++;
     return newGame;
 }
+
+export const delGame = (id) =>{
+    games = games.filter((g) => g.id !== id);
+}
+
+export const updateGame = (id, newData) => {
+    const index = games.findIndex((g) => g.id === id);
+    if (index === -1) throw new Error("Game tidak ditemukan");
+    games[index] = { ...games[index], ...newData };
+};
