@@ -24,5 +24,5 @@ export const delGame = (id) =>{
 export const updateGame = (id, newData) => {
     const index = games.findIndex((g) => g.id === id);
     if (index === -1) throw new Error("Game tidak ditemukan");
-    games[index] = { ...games[index], ...newData };
+    games = games.map((g) => (g.id === id ? { ...g, ...newData } : g));
 };
