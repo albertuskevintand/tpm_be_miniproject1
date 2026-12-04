@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backlog Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Backlog Game</h1>
+    <p class="subtitle">Catat game yang mau, sedang, atau sudah kamu mainkan.</p>
+
+    <form id="game-form" novalidate>
+      <div class="field">
+        <label for="judul">Judul Game</label>
+        <input type="text" id="judul" placeholder="contoh: Hollow Knight">
+        <small class="error" id="error-judul"></small>
+      </div>
+
+      <div class="field">
+        <label for="platform">Platform</label>
+        <select id="platform">
+          <option value="">-- Pilih platform --</option>
+          <option value="PC">PC</option>
+          <option value="PlayStation">PlayStation</option>
+          <option value="Nintendo Switch">Nintendo Switch</option>
+          <option value="Mobile">Mobile</option>
+        </select>
+        <small class="error" id="error-platform"></small>
+      </div>
+
+      <div class="field">
+        <label for="jamMain">Jam Main</label>
+        <input type="number" id="jamMain" min="0" placeholder="0">
+        <small class="error" id="error-jamMain"></small>
+      </div>
+
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status">
+          <option value="Belum Dimainkan">Belum Dimainkan</option>
+          <option value="Sedang Dimainkan">Sedang Dimainkan</option>
+          <option value="Tamat">Tamat</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" id="submit-btn">Tambah</button>
+        <button type="button" id="cancel-btn" class="btn-secondary" hidden>Batal Edit</button>
+      </div>
+    </form>
+
+    <p id="loading" hidden>Memuat...</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Judul</th>
+          <th>Platform</th>
+          <th>Jam Main</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="game-list"></tbody>
+    </table>
+    <p id="empty-message">Belum ada game di backlog.</p>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
