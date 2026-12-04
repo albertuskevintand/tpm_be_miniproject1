@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Environment / rahasia
+.env
+
+# File sistem macOS
+.DS_Store
+
+# File sistem Windows
+Thumbs.db
+desktop.ini
